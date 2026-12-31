@@ -1,5 +1,6 @@
+# The same checks run on both hooks; define them once and reuse via a YAML anchor.
 pre-commit:
-  commands:
+  commands: &checks
     actionlint:
       run: >
         for name in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"; done;
@@ -10,12 +11,4 @@ pre-commit:
         typos
 
 pre-push:
-  commands:
-    actionlint:
-      run: >
-        for name in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"; done;
-        actionlint
-    typos:
-      run: >
-        for name in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"; done;
-        typos
+  commands: *checks

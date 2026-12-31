@@ -204,4 +204,6 @@ lefthook install
 - `actionlint` — lints all GitHub Actions workflow files under `.github/workflows/`.
 - `typos` — checks the repository for spelling mistakes.
 
+Both hooks share one definition in `lefthook.yml` (a YAML anchor), so a new check is added in a single place.
+
 Note: CI runs the full suite on every pull request. The local hooks mirror those checks so issues are caught early.
